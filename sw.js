@@ -1,4 +1,4 @@
-const CACHE_NAME = 'matris-shell-v3.4.0-beta.2';
+const CACHE_NAME = 'matris-shell-v3.4.0-beta.3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
