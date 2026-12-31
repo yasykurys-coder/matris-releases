@@ -1,4 +1,4 @@
-const CACHE_NAME = 'matris-shell-v3.4.0-beta.1';
+const CACHE_NAME = 'matris-shell-v3.4.0-beta.2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -31,8 +31,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('.onnx')) return;
 
+  const fetchOpts = req.mode === 'navigate' ? { cache: 'no-cache' } : undefined;
   event.respondWith(
-    fetch(req)
+    fetch(req, fetchOpts)
       .then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {
           const clone = res.clone();
