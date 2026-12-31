@@ -1,0 +1,26 @@
+{
+  "name": "MATRIS 3 (Beta) — DTF & Sablon Studio",
+  "short_name": "MATRIS 3",
+  "description": "Studio halftone DTF 300 DPI, sablon manual pisah warna, editor gambar, dan penyusun roll meteran 58×100 cm. 100% lokal di GPU perangkat.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d0b",
+  "theme_color": "#090d0b",
+  "categories": ["graphics", "design", "productivity"],
+  "icons": [
+    {
+      "src": "./pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
