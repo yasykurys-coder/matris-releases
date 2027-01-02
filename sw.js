@@ -1,4 +1,4 @@
-const CACHE_NAME = 'matris-shell-v3.4.0-beta.9';
+const CACHE_NAME = 'matris-shell-v3.4.0-beta.9-r2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -27,8 +27,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Skip cross-origin requests (e.g. HuggingFace AI models cached separately) & .onnx files
+  // Skip cross-origin requests (e.g. HuggingFace AI models cached separately), API proxies & .onnx files
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
   if (url.pathname.endsWith('.onnx')) return;
 
   const fetchOpts = req.mode === 'navigate' ? { cache: 'no-cache' } : undefined;
